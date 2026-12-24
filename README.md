@@ -1,2 +1,2 @@
 # linkUp-server
-This si the backend server repo of LinkUp.
+This is the backend server repo of LinkUp.
