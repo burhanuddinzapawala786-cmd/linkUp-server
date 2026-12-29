@@ -15,7 +15,7 @@ CREATE TABLE users (
         linkedin_url ~* '^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9_%-]+/?$'
     ),
     user_type user_role NOT NULL,
-    college TEXT NOT NULL,
+    college TEXT ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -35,4 +35,12 @@ CREATE TABLE events (
     status TEXT DEFAULT 'draft'
         CHECK(status IN ('draft', 'live', 'ended')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE sessions (
+    session_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    ip TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    refresh_token TEXT NOT NULL,
+    revoked BOOLEAN NOT NULL DEFAULT false
 );
