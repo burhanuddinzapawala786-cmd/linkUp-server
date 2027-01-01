@@ -84,3 +84,11 @@ export async function inValidateAllSession({ user_id }) {
     throw new Error(`inValidateAllSession failed: ${err.message}`, { cause: err });
   }
 }
+
+export async function userExists(user_id) {
+    const results = await pool.query(
+            `SELECT * FROM users 
+            WHERE user_id = $1 `,[user_id]
+    )
+    return results.rows[0] || null;
+}
